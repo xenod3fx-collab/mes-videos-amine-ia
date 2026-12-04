@@ -1,0 +1,6 @@
+# Médias non versionnés : dépôt public, contient la source d'un tiers, la vidéo dérivée et ~900 Mo d'images intermédiaires
+src/
+out/
+work/
+__pycache__/
+*.pyc
