@@ -6,8 +6,8 @@ SCRIPTS = {
   "cut": 109.0,
   "hook": "Sa chatte est devenue\\N{\\c&H4DD8FF&}FOLLE{\\c&HFFFFFF&} de ce bâtonnet",
   "chunks": [
-   (0.2,  "Regardez bien ce qui se passe quand elle donne ce petit *bâtonnet* à sa *chatte*."),
-   (6.6,  "D'abord, c'est la *folie* douce."),
+   (0.2,  "Votre chat a mauvaise *haleine*, mâchouille tout, boude sa *gamelle* ? Il a peut-être *mal*... en *silence*."),
+   (6.6,  "Regardez sa *réaction* avec ce bâtonnet."),
    (9.0,  "Elle se *frotte*, se *roule*, l'attrape à deux pattes... et contrairement à l'herbe à chat, elle ne se *lasse* pas au bout de cinq minutes."),
    (15.7, "Elle *mâche*."),
    (16.6, "Dans le sachet : du vrai bois de *silvervine*, avec ses petits *fruits*. Une plante qui attire la grande *majorité* des chats."),

@@ -10,7 +10,7 @@ SRC = {"v1": "decf4656-nelyvo_1.mp4", "v2": "730855ae-nelyvo_2.mp4", "v3": "47c7
 BAND = {"v1": 1002, "v2": 898, "v3": 982, "v4": 862}
 INK, BL, YE = gfx.INK, (40, 120, 190), (230, 160, 0)
 HOOKS = {  # (lines, show_until, centre_y, min_w, min_h)
- "v1": ([[("Sa chatte est devenue", INK)], [("FOLLE", BL), (" de ce bâtonnet", INK)]], 3.2, 300, 0, 0),
+ "v1": ([[("Et si votre chat", INK)], [("SOUFFRAIT", BL)], [("en silence ?", INK)]], 6.4, 300, 420, 0),
  "v2": ([[("Mon chat ne ", INK), ("LÂCHE PLUS", BL)], [("ce petit bâtonnet", INK)]], 3.0, 300, 0, 0),
  "v3": ([[("Pourquoi ton chat", INK)], [("MORDILLE", BL), (" tout ?", INK)]], 3.2, 300, 0, 0),
  "v4": ([[("Le secret des", INK)], [("CHATS JAPONAIS", BL)], [("pour des dents au top", INK)]], 6.5, 334, 500, 220),
@@ -183,17 +183,9 @@ def build(v):
         f"[0:v]trim=0:{cut},setpts=PTS-STARTPTS,fps=24,"
         # gentle punch-in on the hook (1.2s), then normal framing
         f"scale=w='trunc(720*(1+0.07*max(0,1-t/1.2))/2)*2':h='trunc(1280*(1+0.07*max(0,1-t/1.2))/2)*2':eval=frame,crop=720:1280,setsar=1,"
-        f"eq=contrast=1.03:saturation=1.06:gamma=1.0,unsharp=5:5:0.35,format=yuv420p,split=2[base][b1];"
-        # soft blur band to clean old burned captions
-        f"[b1]crop=720:130:0:{by},gblur=sigma=60:sigmaV=26,eq=brightness=-0.06:saturation=0.6,format=rgba[bl];[1:v]format=gray,scale=720:130[mask];[bl][mask]alphamerge[blm];"
-        f"[base][blm]overlay=0:{by}:format=auto[c1];"
+        f"eq=contrast=1.03:saturation=1.06:gamma=1.0,unsharp=5:5:0.35,format=yuv420p,tpad=stop_mode=clone:stop_duration=1[c1];"
     )
-    if v == "v4":
-        # old top bubble (0-6.4s) gets blurred before our hook pill sits on top
-        fc += "[c1]split[c1a][c1b];[c1b]crop=720:220:0:230,gblur=sigma=26[tb];[c1a][tb]overlay=0:230:enable='lt(t,6.5)'[c1x];"
-        c1 = "c1x"
-    else:
-        c1 = "c1"
+    c1 = "c1"
     fc += (
         f"[2:v]format=rgba,fade=t=in:st=0.15:d=0.25:alpha=1,fade=t=out:st={until-0.3}:d=0.3:alpha=1[hk];"
         f"[{c1}][hk]overlay=(W-w)/2:{cy}-h/2+25:enable='lt(t,{until})'[c2];"
@@ -202,7 +194,7 @@ def build(v):
         f"[c3][ec]xfade=transition=fade:duration={XF}:offset={cut-XF}[v]"
     )
     out = f"{OUT}/nelyvo_BE_{v}.mp4"
-    cmd = ["ffmpeg", "-v", "error", "-y", "-i", f"{U}/{SRC[v]}", "-loop", "1", "-i", f"{W}/band.png", "-loop", "1", "-i", hp, "-i", ec, "-i", wav,
+    cmd = ["ffmpeg", "-v", "error", "-y", "-i", f"{W}/{v}_clean_raw.mp4", "-loop", "1", "-i", f"{W}/band.png", "-loop", "1", "-i", hp, "-i", ec, "-i", wav,
            "-filter_complex", fc, "-map", "[v]", "-map", "4:a",
            "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-maxrate", "6M", "-bufsize", "12M", "-minrate", "2M",
            "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", "24", "-g", "48",
