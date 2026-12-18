@@ -131,7 +131,7 @@ def ease_out(x):
     return 1 - (1 - x) ** 3
 
 
-def endcard_frames(outdir, fps=24, dur=3.0, tagline="Bâtonnets de silvervine 100 % naturels"):
+def endcard_frames(outdir, fps=24, dur=3.0, tagline="Bâtonnets de matatabi 100 % naturels"):
     os.makedirs(outdir, exist_ok=True)
     W, H = 720, 1280
     base = Image.new("RGBA", (W, H), BG_BLUE + (255,))

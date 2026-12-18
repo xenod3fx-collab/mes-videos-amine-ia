@@ -1,5 +1,5 @@
 # Scripts Nelyvo BE. Each chunk: (target_start_seconds, text). *word* = keyword highlight.
-# Spoken substitutions are applied for TTS (nelyvo.com, silvervine).
+# Spoken substitutions are applied for TTS (nelyvo.com, matatabi).
 SCRIPTS = {
  "v1": {
   "voice": "Hy28BjVfgieDVMiyQpQe",  # Chloé - Warm, Friendly & UGC Ready
@@ -10,7 +10,7 @@ SCRIPTS = {
    (6.6,  "Regardez sa *réaction* avec ce bâtonnet."),
    (9.0,  "Elle se *frotte*, se *roule*, l'attrape à deux pattes... et contrairement à l'herbe à chat, elle ne se *lasse* pas au bout de cinq minutes."),
    (15.7, "Elle *mâche*."),
-   (16.6, "Dans le sachet : du vrai bois de *silvervine*, avec ses petits *fruits*. Une plante qui attire la grande *majorité* des chats."),
+   (16.6, "Dans le sachet : du vrai bois de *matatabi*, avec ses petits *fruits*. Une plante qui attire la grande *majorité* des chats."),
    (24.7, "Aucun produit pulvérisé dessus. On respecte simplement son *instinct*."),
    (28.7, "Et il y a un petit *bonus* : son *haleine*."),
    (31.1, "Mêmes croquettes, même routine, *rien* d'autre n'a changé."),
@@ -23,13 +23,13 @@ SCRIPTS = {
    (65.9, "Deux raisons de *sourire*."),
    (68.0, "Alors elle a *continué*. Un bâtonnet *neuf* chaque semaine."),
    (71.4, "Aujourd'hui, sa chatte est *curieuse*, joueuse, pleine d'*entrain*."),
-   (78.9, "Le silvervine ne remplace pas le *vétérinaire*, mais c'est un vrai *coup de pouce* au quotidien."),
+   (78.9, "Le matatabi ne remplace pas le *vétérinaire*, mais c'est un vrai *coup de pouce* au quotidien."),
    (85.4, "Moins de *dépôts*, plus de *plaisir*."),
    (90.1, "Le concept est *simple*, et le résultat se *voit*."),
    (93.0, "Le plaisir d'un *jouet*, qui occupe *vraiment*."),
    (96.0, "Une mastication *naturelle*, qu'elle *adore*."),
    (99.4, "Enfin quelque chose de *logique* pour nos chats."),
-   (102.4,"Un sachet refermable de bâtonnets de silvervine *100 % naturels*."),
+   (102.4,"Un sachet refermable de bâtonnets de matatabi *100 % naturels*."),
    (106.4,"Découvrez-les vite sur *nelyvo.com* !"),
   ]},
  "v2": {
@@ -40,7 +40,7 @@ SCRIPTS = {
    (0.1,  "Mon chat était prêt à se *battre* avec moi pour ce bâtonnet !"),
    (3.3,  "Il m'a carrément sauté sur la *main*."),
    (5.4,  "Ton chat adore l'*herbe à chat* ? Alors regarde *ça*."),
-   (8.2,  "Des bâtonnets de *silvervine*, *100 % naturels*. Et la plupart des chats deviennent complètement *dingues*."),
+   (8.2,  "Des bâtonnets de *matatabi*, *100 % naturels*. Et la plupart des chats deviennent complètement *dingues*."),
    (14.0, "Souvent encore plus *efficace* que l'herbe à chat."),
    (17.3, "Et pendant qu'ils le mâchouillent avec *passion*, les fibres frottent sur leurs *dents* et aident à limiter la *plaque*."),
    (24.2, "Un *jouet* et un petit *soin*, en un seul bâtonnet."),
@@ -63,7 +63,7 @@ SCRIPTS = {
    (24.4, "Et sans vraie mastication, la *plaque* s'installe tout doucement sur mes *dents*."),
    (28.0, "Les soucis *dentaires* sont très *fréquents* chez nous, les chats."),
    (31.5, "Il me faut quelque chose de *dur*, de *naturel*, où planter mes *crocs*."),
-   (35.7, "Voilà pourquoi j'adore les bâtonnets de silvervine *Nelyvo*."),
+   (35.7, "Voilà pourquoi j'adore les bâtonnets de matatabi *Nelyvo*."),
    (39.0, "C'est comme l'herbe à chat, en beaucoup plus *fort* ! Et la plupart des chats en *raffolent*."),
    (43.0, "Quand je les mâche, les fibres frottent la *plaque*, et je laisse enfin tes affaires *tranquilles*."),
    (48.1, "Mes dents sont *chouchoutées*, je suis plus *calme*, et toi, tu ne culpabilises *plus*."),
@@ -83,13 +83,13 @@ SCRIPTS = {
    (21.9, "Parce que des dents en bonne santé, c'est un chat plus *à l'aise* au quotidien."),
    (26.4, "Alors chaque jour, on leur offre quelque chose de très *simple*."),
    (30.1, "Là-bas, on l'appelle *matatabi*."),
-   (32.0, "Chez nous, on dit *silvervine*."),
+   (32.0, "Une plante *millénaire*."),
    (34.3, "Une plante des *montagnes* japonaises, adorée des chats depuis *toujours*."),
    (39.2, "Voici ce que beaucoup de propriétaires *ignorent*."),
    (41.8, "Jour après jour, la *plaque* s'accumule en *silence* sur les dents de leur chat."),
    (45.9, "Les *bactéries* s'y installent... et peu à peu, la mauvaise *haleine* et l'*inconfort* arrivent."),
    (51.0, "Les soucis *dentaires* sont parmi les plus *fréquents* chez le chat adulte."),
-   (57.5, "Mais quand un chat mâche du silvervine, ses *fibres* naturelles aident à décoller la *plaque*."),
+   (57.5, "Mais quand un chat mâche du matatabi, ses *fibres* naturelles aident à décoller la *plaque*."),
    (66.8, "Et son parfum ? *Irrésistible* pour la grande *majorité* des chats."),
    (69.2, "Regardez-les : ils le *mordillent*, le serrent, le *lèchent*..."),
    (74.2, "Des dents plus *propres*, une haleine plus *fraîche*, et beaucoup de *plaisir*."),
@@ -100,7 +100,7 @@ SCRIPTS = {
    (90.1, "Les friandises dentaires ? *Avalées* en deux secondes."),
    (92.0, "Et la plaque *continue*."),
    (94.8, "Pourtant, la solution est *simple* : un bâtonnet *naturel* à mâcher chaque jour."),
-   (101.2,"Les bâtonnets *Nelyvo*, c'est du vrai bois de *silvervine*, avec ses petits *fruits*."),
+   (101.2,"Les bâtonnets *Nelyvo*, c'est du vrai bois de *matatabi*, avec ses petits *fruits*."),
    (107.3,"La même plante que les chats mâchouillent au *Japon* depuis des siècles."),
    (110.2,"Vous le lui *donnez*... il fait le *reste*."),
    (112.6,"Un petit *rituel* quotidien, pour un chat *heureux*."),
@@ -112,5 +112,4 @@ SCRIPTS = {
 def spoken(text):
     t = text.replace("*", "")
     t = t.replace("nelyvo.com", "Nélyvo point com").replace("Nelyvo", "Nélyvo")
-    t = t.replace("silvervine", "silver vine")
     return t
