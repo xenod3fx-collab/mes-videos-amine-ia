@@ -32,6 +32,7 @@ def _hk(lines):
 for _v, _l in HOOKS_ES.items():
     HOOKS[_v] = (_hk(_l),) + HOOKS[_v][1:]
 
+HOOKS["v4"] = (HOOKS["v4"][0], 6.5, 300, 520, 300)
 
 def dur(f):
     return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", f], capture_output=True, text=True).stdout)
@@ -136,9 +137,8 @@ def make_ass(v, words, total):
     # avoid groups crossing chunks is fine; build events
     ev = []
     for gi, g in enumerate(groups):
-        st = g[0][1]
-        en = groups[gi + 1][0][1] if gi + 1 < len(groups) else g[-1][2] + 0.3
-        if en - g[-1][2] > 0.6: en = g[-1][2] + 0.35
+        st = 0.0 if gi == 0 else g[0][1]
+        en = groups[gi + 1][0][1] if gi + 1 < len(groups) else max(g[-1][2] + 0.3, total - 3.4)
         en = max(en, st + 0.3)
         parts = []
         for (w, a, b, ci) in g:
@@ -147,7 +147,7 @@ def make_ass(v, words, total):
             t = re.sub(r"(\.\.\.|[.,;])$", "", t)
             t = t.replace("NELYVO.COM", "NELYVO.COM")
             if key:
-                parts.append("{\\c&H4DD8FF&}" + t + "{\\c&HFFFFFF&}")
+                parts.append("{\\c&HBE7828&}" + t + "{\\c&H302828&}")
             else:
                 parts.append(t)
         line = " ".join(parts)
@@ -162,7 +162,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,Baloo 2,80,&H00FFFFFF,&H00FFFFFF,&H00281E1E,&H96000000,-1,0,0,0,100,100,1,0,1,6,3,5,40,40,0,1
+Style: Cap,Baloo 2,68,&H00302828,&H00302828,&H00FFFAEC,&H00000000,-1,0,0,0,100,100,1,0,1,0,0,5,40,40,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -190,7 +190,7 @@ def build(v):
     lines, until, cy, mw, mh = HOOKS[v]
     hp = f"{W}/es_{v}_hook.png"
     hw, hh = gfx.hook_png(lines, hp, mw, mh)
-    gfx.band_mask(130, f"{W}/band.png")
+    gfx.caption_bar(f"{W}/bar.png")
     ec = endcard_video()
     by = BAND[v] - 65
     fc = (
@@ -201,14 +201,15 @@ def build(v):
     )
     c1 = "c1"
     fc += (
-        f"[2:v]format=rgba,fade=t=in:st=0.15:d=0.25:alpha=1,fade=t=out:st={until-0.3}:d=0.3:alpha=1[hk];"
-        f"[{c1}][hk]overlay=(W-w)/2:{cy}-h/2+25:enable='lt(t,{until})'[c2];"
+        f"[2:v]format=rgba,fade=t=out:st={until-0.3}:d=0.3:alpha=1[hk];"
+        f"[1:v]format=rgba[bar];[{c1}][bar]overlay=(W-w)/2:{BAND[v]}-h/2+4:shortest=0:eof_action=repeat[c1b];"
+        f"[c1b][hk]overlay=(W-w)/2:{cy}-h/2+25:enable='lt(t,{until})'[c2];"
         f"[c2]ass='{ass}'[c3];"
         f"[3:v]fps=24,format=yuv420p,setsar=1[ec];"
         f"[c3][ec]xfade=transition=fade:duration={XF}:offset={cut-XF}[v]"
     )
     out = f"{OUT}/nelyvo_ES_{v}.mp4"
-    cmd = ["ffmpeg", "-v", "error", "-y", "-i", f"{W}/{v}_clean_raw.mp4", "-loop", "1", "-i", f"{W}/band.png", "-loop", "1", "-i", hp, "-i", ec, "-i", wav,
+    cmd = ["ffmpeg", "-v", "error", "-y", "-i", f"{W}/{v}_clean_raw.mp4", "-loop", "1", "-i", f"{W}/bar.png", "-loop", "1", "-i", hp, "-i", ec, "-i", wav,
            "-filter_complex", fc, "-map", "[v]", "-map", "4:a",
            "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-maxrate", "6M", "-bufsize", "12M", "-minrate", "2M",
            "-profile:v", "high", "-pix_fmt", "yuv420p", "-r", "24", "-g", "48",

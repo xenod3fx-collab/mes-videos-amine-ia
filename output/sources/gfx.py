@@ -183,3 +183,10 @@ def endcard_frames(outdir, fps=24, dur=3.0, tagline="Bâtonnets de matatabi 100 
 if __name__ == "__main__":
     logo(1.0).save(f"{S}/out_logo.png")
     endcard_frames(f"{S}/endcard")
+
+
+def caption_bar(out, w=700, h=126):
+    """Solid kawaii caption bar (cream, blue border, soft shadow)."""
+    im, pad = rounded_pill(w, h, (255, 250, 236, 255), radius=44, border=BLUE + (255,))
+    im.save(out)
+    return im.size, pad
